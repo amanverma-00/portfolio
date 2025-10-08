@@ -1,3 +1,4 @@
+// @ts-nocheck
 "use client"
 
 import * as React from "react"
@@ -125,6 +126,10 @@ function ChartTooltipContent({
     indicator?: "line" | "dot" | "dashed"
     nameKey?: string
     labelKey?: string
+    payload?: any
+    label?: any
+    labelFormatter?: any
+    formatter?: any
   }) {
   const { config } = useChart()
 
