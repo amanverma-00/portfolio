@@ -1,11 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#a855f7;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  <rect width="100" height="100" fill="#000000"/>
-  <circle cx="50" cy="50" r="35" fill="url(#grad)"/>
-  <text x="50" y="65" font-family="Arial, sans-serif" font-size="45" font-weight="bold" fill="#ffffff" text-anchor="middle">P</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#060c19"/>
+  <path d="M14 49 32 11l18 38" fill="none" stroke="#eef6ff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M5 48Q32 24 59 48Q32 34 5 48Z" fill="#8bc1ff"/>
+  <path d="m49 7 2.2 6.8L58 16l-6.8 2.2L49 25l-2.2-6.8L40 16l6.8-2.2Z" fill="#8bc1ff"/>
 </svg>

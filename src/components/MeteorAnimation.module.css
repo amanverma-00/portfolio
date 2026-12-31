@@ -1,0 +1,41 @@
+.meteor {
+  position: absolute;
+  width: clamp(64px, 12vmin, 130px);
+  height: 1px;
+  color: #bedbff;
+  background: linear-gradient(to right, currentColor, transparent);
+  transform-origin: left center;
+  opacity: 0;
+  animation: fall 13s linear infinite;
+}
+
+.meteor::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto auto -1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 6px currentColor;
+}
+
+@keyframes fall {
+  0% {
+    transform: rotate(-48deg) translateX(0) scale(1.275);
+  }
+  6% {
+    opacity: 0.55;
+  }
+  24%, 100% {
+    opacity: 0;
+    transform: rotate(-48deg) translateX(-56vmin) scale(1.275);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meteor {
+    display: none;
+    animation: none;
+  }
+}

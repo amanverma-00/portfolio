@@ -1,70 +1,30 @@
-"use client";
+import styles from "./MeteorAnimation.module.css";
 
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
-
-interface Meteor {
-  id: number;
-  x: number;
-  delay: number;
-  duration: number;
-  size: number;
-}
+// Offset the trails to spread them throughout the animation cycle.
+const trails = [
+  { left: "35%", top: "-4%", animationDelay: "-1s" },
+  { left: "99%", top: "44%", animationDelay: "-8s" },
+  { left: "80%", top: "-6%", animationDelay: "-5s" },
+  { left: "24%", top: "62%", animationDelay: "-11s" },
+  { left: "62%", top: "51%", animationDelay: "-3s" },
+  { left: "95%", top: "8%", animationDelay: "-12.5s" },
+  { left: "46%", top: "34%", animationDelay: "-6.5s" },
+  { left: "78%", top: "68%", animationDelay: "-9.5s" },
+  { left: "54%", top: "5%", animationDelay: "-2s" },
+  { left: "89%", top: "36%", animationDelay: "-4s" },
+  { left: "29%", top: "22%", animationDelay: "-8.8s" },
+  { left: "57%", top: "70%", animationDelay: "-11.8s" },
+  { left: "42%", top: "48%", animationDelay: "-0.3s" },
+  { left: "94%", top: "59%", animationDelay: "-5.7s" },
+  { left: "67%", top: "16%", animationDelay: "-7.2s" },
+  { left: "39%", top: "3%", animationDelay: "-10.2s" },
+];
 
 export default function MeteorAnimation() {
-  const [meteors, setMeteors] = useState<Meteor[]>([]);
-
-  useEffect(() => {
-    const newMeteors: Meteor[] = Array.from({ length: 8 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      delay: Math.random() * 5,
-      duration: 2 + Math.random() * 2,
-      size: 1 + Math.random() * 2,
-    }));
-    setMeteors(newMeteors);
-  }, []);
-
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {meteors.map((meteor) => (
-        <motion.div
-          key={meteor.id}
-          className="absolute"
-          style={{
-            left: `${meteor.x}%`,
-            top: "-5%",
-          }}
-          initial={{ opacity: 0, y: 0, x: 0 }}
-          animate={{
-            opacity: [0, 1, 0],
-            y: ["0vh", "100vh"],
-            x: ["0vw", "-20vw"],
-          }}
-          transition={{
-            duration: meteor.duration,
-            delay: meteor.delay,
-            repeat: Infinity,
-            repeatDelay: 3 + Math.random() * 5,
-            ease: "linear",
-          }}
-        >
-          <div
-            className="relative"
-            style={{
-              width: `${meteor.size}px`,
-              height: `${meteor.size * 50}px`,
-            }}
-          >
-            {/* Meteor body */}
-            <div className="absolute inset-0 bg-gradient-to-b from-white via-purple-300 to-transparent rounded-full" />
-            
-            {/* Meteor glow */}
-            <div
-              className="absolute top-0 left-1/2 -translate-x-1/2 w-[150%] h-[150%] bg-purple-400/30 rounded-full blur-md"
-            />
-          </div>
-        </motion.div>
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      {trails.map((trail) => (
+        <span key={trail.left} className={styles.meteor} style={trail} />
       ))}
     </div>
   );

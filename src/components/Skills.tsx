@@ -1,10 +1,7 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-import LogoLoop from "./LogoLoop";
+import Image from "next/image";
 import {
+  SiPython,
+  SiStripe,
   SiJavascript,
   SiTypescript,
   SiCplusplus,
@@ -31,140 +28,176 @@ import {
   SiRender,
   SiWebrtc,
 } from "react-icons/si";
-import { Code2, Network } from "lucide-react";
+import { Network } from "lucide-react";
 
-// Row 1: Languages & Core Frontend
-const languageLogos = [
-  { node: <SiC className="text-blue-600" />, title: "C" },
-  { node: <SiCplusplus className="text-blue-500" />, title: "C++" },
-  { node: <SiJavascript className="text-yellow-400" />, title: "JavaScript" },
-  { node: <SiTypescript className="text-blue-500" />, title: "TypeScript" },
-  { node: <SiReact className="text-cyan-400" />, title: "React" },
-  { node: <SiNextdotjs className="text-white" />, title: "Next.js" },
-  { node: <SiRedux className="text-purple-500" />, title: "Redux" },
-  { node: <SiHtml5 className="text-orange-500" />, title: "HTML5" },
-  { node: <SiCss3 className="text-blue-500" />, title: "CSS3" },
-  { node: <SiBootstrap className="text-purple-600" />, title: "Bootstrap" },
-  { node: <SiTailwindcss className="text-cyan-400" />, title: "Tailwind CSS" },
-];
+function PolarIcon({ className }: { className?: string }) {
+  return (
+    <Image
+      src="/polar.png"
+      width={24}
+      height={24}
+      alt=""
+      className={
+        className +
+        " rounded-full ring-1 ring-blue-100/40 group-hover:ring-white"
+      }
+    />
+  );
+}
 
-// Row 2: Backend & Databases
-const backendLogos = [
-  { node: <SiNodedotjs className="text-green-500" />, title: "Node.js" },
-  { node: <SiBun className="text-pink-400" />, title: "Bun.js" },
-  { node: <SiExpress className="text-gray-400" />, title: "Express.js" },
-  { node: <SiSocketdotio className="text-gray-300" />, title: "Socket.io" },
-  { node: <SiMongodb className="text-green-500" />, title: "MongoDB" },
-  { node: <SiPostgresql className="text-blue-400" />, title: "PostgreSQL" },
-  { node: <SiRedis className="text-red-500" />, title: "Redis" },
-];
-
-// Row 3: DevOps, Tools & Real-time
-const toolsLogos = [
-  { node: <SiGit className="text-orange-600" />, title: "Git" },
-  { node: <SiGithubactions className="text-blue-500" />, title: "GitHub Actions" },
-  { node: <SiVercel className="text-white" />, title: "Vercel" },
-  { node: <SiRender className="text-cyan-400" />, title: "Render" },
-  { node: <SiCloudinary className="text-blue-500" />, title: "Cloudinary" },
-  { node: <SiJsonwebtokens className="text-pink-500" />, title: "JWT" },
-  { node: <SiWebrtc className="text-blue-400" />, title: "WebRTC" },
-  { node: <Network className="text-purple-400" />, title: "WebSockets" },
+const groups = [
+  {
+    title: "Languages",
+    tools: [
+      {
+        icon: SiTypescript,
+        name: "TypeScript",
+        hover: "group-hover:text-blue-500",
+      },
+      {
+        icon: SiJavascript,
+        name: "JavaScript",
+        hover: "group-hover:text-yellow-400",
+      },
+      { icon: SiPython, name: "Python", hover: "group-hover:text-yellow-300" },
+      { icon: SiCplusplus, name: "C++", hover: "group-hover:text-blue-500" },
+      { icon: SiC, name: "C", hover: "group-hover:text-blue-600" },
+    ],
+  },
+  {
+    title: "Frontend",
+    tools: [
+      { icon: SiReact, name: "React", hover: "group-hover:text-cyan-400" },
+      { icon: SiNextdotjs, name: "Next.js", hover: "group-hover:text-white" },
+      {
+        icon: SiTailwindcss,
+        name: "Tailwind CSS",
+        hover: "group-hover:text-cyan-400",
+      },
+      { icon: SiRedux, name: "Redux", hover: "group-hover:text-purple-500" },
+      { icon: SiHtml5, name: "HTML5", hover: "group-hover:text-orange-500" },
+      { icon: SiCss3, name: "CSS3", hover: "group-hover:text-blue-500" },
+      {
+        icon: SiBootstrap,
+        name: "Bootstrap",
+        hover: "group-hover:text-purple-600",
+      },
+    ],
+  },
+  {
+    title: "Backend",
+    tools: [
+      {
+        icon: SiNodedotjs,
+        name: "Node.js",
+        hover: "group-hover:text-green-500",
+      },
+      {
+        icon: SiExpress,
+        name: "Express.js",
+        hover: "group-hover:text-gray-400",
+      },
+      { icon: SiBun, name: "Bun.js", hover: "group-hover:text-pink-400" },
+      {
+        icon: SiJsonwebtokens,
+        name: "JWT",
+        hover: "group-hover:text-pink-500",
+      },
+    ],
+  },
+  {
+    title: "Real-time",
+    tools: [
+      {
+        icon: SiSocketdotio,
+        name: "Socket.io",
+        hover: "group-hover:text-gray-300",
+      },
+      { icon: SiWebrtc, name: "WebRTC", hover: "group-hover:text-blue-400" },
+      {
+        icon: Network,
+        name: "WebSockets",
+        hover: "group-hover:text-purple-400",
+      },
+    ],
+  },
+  {
+    title: "Databases",
+    tools: [
+      { icon: SiMongodb, name: "MongoDB", hover: "group-hover:text-green-500" },
+      {
+        icon: SiPostgresql,
+        name: "PostgreSQL",
+        hover: "group-hover:text-blue-400",
+      },
+      { icon: SiRedis, name: "Redis", hover: "group-hover:text-red-500" },
+    ],
+  },
+  {
+    title: "Payments",
+    tools: [
+      { icon: SiStripe, name: "Stripe", hover: "group-hover:text-indigo-400" },
+      { icon: PolarIcon, name: "Polar", hover: "" },
+    ],
+  },
+  {
+    title: "Tools & hosting",
+    tools: [
+      { icon: SiGit, name: "Git", hover: "group-hover:text-orange-600" },
+      {
+        icon: SiGithubactions,
+        name: "GitHub Actions",
+        hover: "group-hover:text-blue-500",
+      },
+      { icon: SiVercel, name: "Vercel", hover: "group-hover:text-white" },
+      { icon: SiRender, name: "Render", hover: "group-hover:text-cyan-400" },
+      {
+        icon: SiCloudinary,
+        name: "Cloudinary",
+        hover: "group-hover:text-blue-500",
+      },
+    ],
+  },
 ];
 
 export default function Skills() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <section id="skills" ref={ref} className="min-h-screen py-20 pt-32">
-      <div className="container mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-5xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-white to-pink-300 bg-clip-text text-transparent">
-            Skills & Technologies
-          </h2>
-          <p className="text-xl text-foreground/60 max-w-2xl mx-auto">
-            Technologies I work with to build amazing digital experiences
-          </p>
-        </motion.div>
-
-        <div className="space-y-12">
-          {/* Row 1: Languages & Frontend */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
+    <section
+      id="skills"
+      aria-labelledby="skills-title"
+      className="mx-auto max-w-6xl scroll-mt-20 px-6 py-12 sm:px-10 md:py-16"
+    >
+      <h2
+        id="skills-title"
+        className="mb-10 text-center font-serif text-5xl tracking-[-0.05em] md:mb-14 md:text-7xl"
+      >
+        Tech <span className="text-blue-200 italic">stack</span>
+      </h2>
+      <div className="divide-y divide-blue-100/15 border-y border-blue-100/15">
+        {groups.map(({ title, tools }) => (
+          <div
+            key={title}
+            className="grid gap-5 py-6 md:grid-cols-[22%_1fr] md:py-7"
           >
-            <h3 className="text-sm font-semibold text-foreground/50 uppercase tracking-wider mb-6 text-center">
-              Languages & Frontend
+            <h3 className="font-mono text-xs leading-6 tracking-[0.13em] text-blue-200 uppercase">
+              {title}
             </h3>
-            <div className="h-24 relative">
-              <LogoLoop
-                logos={languageLogos}
-                speed={120}
-                direction="left"
-                logoHeight={48}
-                gap={40}
-                pauseOnHover
-                scaleOnHover
-                fadeOut
-                fadeOutColor="oklch(0.08 0 0)"
-              />
-            </div>
-          </motion.div>
-
-          {/* Row 2: Backend & Databases */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            <h3 className="text-sm font-semibold text-foreground/50 uppercase tracking-wider mb-6 text-center">
-              Backend & Databases
-            </h3>
-            <div className="h-24 relative">
-              <LogoLoop
-                logos={backendLogos}
-                speed={100}
-                direction="right"
-                logoHeight={48}
-                gap={40}
-                pauseOnHover
-                scaleOnHover
-                fadeOut
-                fadeOutColor="oklch(0.08 0 0)"
-              />
-            </div>
-          </motion.div>
-
-          {/* Row 3: DevOps & Tools */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.6 }}
-          >
-            <h3 className="text-sm font-semibold text-foreground/50 uppercase tracking-wider mb-6 text-center">
-              DevOps, Tools & Real-time
-            </h3>
-            <div className="h-24 relative">
-              <LogoLoop
-                logos={toolsLogos}
-                speed={110}
-                direction="left"
-                logoHeight={48}
-                gap={40}
-                pauseOnHover
-                scaleOnHover
-                fadeOut
-                fadeOutColor="oklch(0.08 0 0)"
-              />
-            </div>
-          </motion.div>
-        </div>
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4">
+              {tools.map(({ icon: Icon, name, hover }) => (
+                <li
+                  key={name}
+                  className="group flex items-center gap-2.5 text-sm text-white/80 sm:gap-3 lg:text-base"
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className={`size-5 shrink-0 text-blue-100/80 transition-colors duration-200 sm:size-6 ${hover}`}
+                  />
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );

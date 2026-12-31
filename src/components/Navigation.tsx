@@ -11,7 +11,7 @@ export default function Navigation() {
       transition={{ duration: 0.6 }}
       className="fixed top-12 left-1/2 -translate-x-1/2 z-50 w-auto"
     >
-      <div className="relative bg-background/80 backdrop-blur-lg rounded-full border border-white/10 px-4 py-2 shadow-2xl">
+      <div className="relative bg-background/80 backdrop-blur-lg rounded-full border border-white/10 px-2 sm:px-4 py-2 shadow-2xl">
         {/* Animated border effect */}
         <div className="absolute inset-0 rounded-full overflow-hidden">
           <motion.div
@@ -30,7 +30,7 @@ export default function Navigation() {
           />
         </div>
 
-        <div className="relative flex items-center gap-2">
+        <div className="relative flex items-center gap-1 sm:gap-2 whitespace-nowrap max-sm:[&>a]:px-1.5">
           <a
             href="#home"
             className="px-3 py-1.5 text-xs font-medium text-foreground/80 hover:text-foreground transition-colors rounded-full hover:bg-white/5"

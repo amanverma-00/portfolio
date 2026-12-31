@@ -3,11 +3,12 @@ import "./globals.css";
 import VisualEditsMessenger from "../visual-edits/VisualEditsMessenger";
 import ErrorReporter from "@/components/ErrorReporter";
 import Script from "next/script";
-import SplashCursor from "@/components/SplashCursor";
+import MeteorAnimation from "@/components/MeteorAnimation";
 
 export const metadata: Metadata = {
-  title: "Portfolio | Creative Developer",
-  description: "A stunning portfolio showcasing creative web development projects",
+  applicationName: "Aman Verma",
+  title: "Aman Verma | Full stack developer",
+  description: "Aman Verma?s full-stack development portfolio, including Graphora, Quiver and ChatApp.",
 };
 
 export default function RootLayout({
@@ -17,9 +18,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className="antialiased">
+      <body className="isolate antialiased">
         <ErrorReporter />
-        <SplashCursor />
+        <MeteorAnimation />
         <Script
           src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/scripts//route-messenger.js"
           strategy="afterInteractive"
